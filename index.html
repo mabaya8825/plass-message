@@ -24,7 +24,7 @@ footer{padding:18px;text-align:center;color:#62766a;font-size:12px}@media(max-wi
 const $=id=>document.getElementById(id),form=$('form'),send=$('send'),status=$('status'),drawer=$('drawer'),shade=$('shade'),toggle=$('menuToggle');
 $('app').value=(new URLSearchParams(location.search).get('app')||'PLASS Message').slice(0,150);
 let backendReady=false,checkingBackend=true,sending=false;
-const endpoint=form.action,keyword=$('keyword'),lookupForm=$('lookupForm'),check=$('check');
+const endpoint=form.getAttribute('action'),keyword=$('keyword'),lookupForm=$('lookupForm'),check=$('check');
 function valid(){return form.checkValidity()&&['name','app','subject','messageText'].every(k=>$(k).value.trim())&&(!backendReady||/^\S+$/.test(keyword.value.trim()))}
 function validate(){send.disabled=checkingBackend||sending||!valid();if(!sending)status.textContent=$('email').value&&!$('email').validity.valid?'Enter a valid email address.':''}
 function lookupValid(){return lookupForm.checkValidity()&&$('lookupName').value.trim()&&/^\S+$/.test($('lookupKeyword').value.trim())}
